@@ -2,11 +2,9 @@ package nov30;
 
 public class ContoBancario {
 	public String nome, cognome;
-	public double saldoIniziale;
-	public double saldoAggiornato;
-	public double importo;
+	public double saldo;
 	public double versa, preleva;
-	public double percentuale;
+	public int tassoInteresse;
 	
 	public void intestatario() {
 		System.out.println("Estratto conto di " + nome + " " + cognome);
@@ -14,7 +12,7 @@ public class ContoBancario {
 	}
 	
 	public void saldoIniziale() {
-		System.out.println("Il tuo saldo iniziale è di " + saldoIniziale + " euro");		
+		System.out.println("Il tuo saldo iniziale è di " + saldo + " euro");		
 	}
 	
 	public void versamento() {
@@ -22,8 +20,8 @@ public class ContoBancario {
 	}
 	
 	public void saldoAggiornato1() {
-		saldoAggiornato = versa + saldoIniziale;
-		System.out.println("Saldo aggiornato: " + saldoAggiornato + " euro");
+		saldo = versa + saldo;
+		System.out.println("Saldo aggiornato: " + saldo + " euro");
 	}
 	
 	public void prelievo () {
@@ -31,13 +29,13 @@ public class ContoBancario {
 	}
 	
 	public void saldoAggiornato2() {
-		importo = saldoAggiornato - preleva;
-		System.out.println("Saldo aggiornato: " + importo + " euro");
+		saldo = saldo - preleva;
+		System.out.println("Saldo aggiornato: " + saldo + " euro");
 	}
 	
 	public void interessi () {
-		percentuale = saldoAggiornato * (3.0/100.0);
-		System.out.println("Saldo con interesse del 3%: " + percentuale + " euro");
+		saldo = (saldo * tassoInteresse) / 100.0 + saldo;
+		System.out.println("Il tuo saldo con interessi è di " + saldo + " euro");
 	}
 	
 }
